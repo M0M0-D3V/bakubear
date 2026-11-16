@@ -2,8 +2,11 @@ import argparse
 import os
 import time
 
+import pyttsx3
 from Adafruit_IO import Client
 from dotenv import load_dotenv
+
+engine = pyttsx3.init()
 
 parser = argparse.ArgumentParser(description="Bakubear message listener")
 parser.add_argument("--unmuted", action="store_true", help="Allow message output")
@@ -39,6 +42,8 @@ try:
             if data.id != last_id:
                 if not muted:
                     print(f"Bakubear says: {data.value}")
+                    engine.say(data.value)
+                    engine.runAndWait()
                 else:
                     print("[Muted] Message received")
                 last_id = data.id
