@@ -1,2 +1,4 @@
 .env
 venv/
+last_id.txt
+bakubear_log.jsonl
