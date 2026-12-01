@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 from dotenv import load_dotenv
@@ -11,14 +11,24 @@ WEBHOOK_HEADER = os.getenv("BAKUGO_WEBHOOK_HEADER")
 WEBHOOK_KEY = os.getenv("BAKUGO_WEBHOOK_KEY")
 LOG_FILE = "bakubear_log.jsonl"
 
-def log_event(kind, value):
-    entry = {"time": datetime.now().isoformat(), "kind": kind, "value": value}
+def next_id():
+    if not os.path.exists(LOG_FILE):
+        return 1
+    with open(LOG_FILE) as f:
+        return sum(1 for line in f if line.strip()) + 1
+
+def log_event(event_type):
+    entry = {
+        "id": next_id(),
+        "type": "squeeze",
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
     with open(LOG_FILE, "a") as f:
         f.write(json.dumps(entry) + "\n")
 
 def send_squeeze():
     payload = {"event": "squeeze", "time": datetime.now().isoformat()}
-    log_event("squeeze", "pressed")
+    log_event("squeeze")
     if not WEBHOOK_URL:
         print("No BAKUGO_WEBHOOK_URL yet, logged locally only.")
         return
