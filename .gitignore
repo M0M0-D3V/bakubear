@@ -3,3 +3,5 @@ venv/
 last_id.txt
 bakubear_log.jsonl
 bakubear_log_old.jsonl
+.venv/
+*.mp3
