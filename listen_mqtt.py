@@ -1,7 +1,7 @@
 import argparse
 import os
 
-import pyttsx3
+from speak import speak
 from Adafruit_IO import MQTTClient
 from dotenv import load_dotenv
 
@@ -16,12 +16,6 @@ key = os.getenv("ADAFRUIT_IO_KEY")
 
 FEED = "bakubear-messages"
 
-def speak(text):
-    engine = pyttsx3.init()
-    engine.say(text)
-    engine.runAndWait()
-    engine.stop()
-
 def connected(client):
     print("Connected! Listening for Bakubear messages...")
     client.subscribe(FEED)
@@ -34,7 +28,10 @@ def message(client, feed_id, payload):
         print("[Muted] Message received")
     else:
         print(f"Bakubear says: {payload}")
-        speak(payload)
+        try:
+            speak(payload)
+        except Exception as e:
+            print(f"TTS error: {e}")
 
 client = MQTTClient(username, key)
 client.on_connect = connected
