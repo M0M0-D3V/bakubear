@@ -1,9 +1,9 @@
 import json
 import os
 from datetime import datetime, timezone
-
 import requests
 from dotenv import load_dotenv
+from gpiozero import Button
 
 load_dotenv()
 WEBHOOK_URL = os.getenv("BAKUGO_WEBHOOK_URL")
@@ -38,11 +38,14 @@ def send_squeeze():
     except requests.RequestException as e:
         print(f"Squeeze failed, logged locally: {e}")
 
-print("Press Enter to squeeze Bakubear (Ctrl+C to quit)")
+button = Button(27, pull_up=True, bounce_time=0.2)
+
+print("Press the squeeze button (Ctrl+C to quit)")
 try:
     while True:
-        input()
+        button.wait_for_press()
         send_squeeze()
+        button.wait_for_release()
 except KeyboardInterrupt:
     print("\nSqueeze tester stopped.")
     
