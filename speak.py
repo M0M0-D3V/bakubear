@@ -9,8 +9,6 @@ PERSONAS = {
     "l":         {"voice": "en-US-EricNeural",              "rate": "-2%", "pitch": "+0Hz"},
     "nami":      {"voice": "en-US-AvaNeural",               "rate": "-2%", "pitch": "+4Hz"},
 }
-OUT_FILE = "/tmp/bakubear_tts.mp3"
-
 
 async def generate_audio(text: str, persona: str = "bakugo") -> None:
     cfg = PERSONAS.get(persona, PERSONAS["bakugo"])
@@ -20,13 +18,27 @@ async def generate_audio(text: str, persona: str = "bakugo") -> None:
         rate=cfg["rate"],
         pitch=cfg["pitch"],
     )
-    await communicate.save(OUT_FILE)
+
+    player = subprocess.Popen(
+        ["mpg123", "-q", "-"],
+        stdin=subprocess.PIPE,
+    )
+
+    try:
+        async for chunk in communicate.stream():
+            if chunk["type"] == "audio":
+                player.stdin.write(chunk["data"])
+                player.stdin.flush()
+    finally:
+        player.stdin.close()
+        player.wait()
+
+    if player.returncode != 0:
+        raise subprocess.CalledProcessError(player.returncode, "mpg123")
 
 
 def speak(text: str, persona: str = "bakugo") -> None:
     asyncio.run(generate_audio(text, persona))
-    subprocess.run(["mpg123", "-q", OUT_FILE], check=True)
-
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] in PERSONAS:
