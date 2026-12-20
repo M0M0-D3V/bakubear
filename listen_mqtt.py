@@ -15,10 +15,18 @@ username = os.getenv("ADAFRUIT_IO_USERNAME")
 key = os.getenv("ADAFRUIT_IO_KEY")
 
 FEED = "bakubear-messages"
+announced = False
 
 def connected(client):
+    global announced
     print("Connected! Listening for Bakubear messages...")
     client.subscribe(FEED)
+    if not muted and not announced:
+        announced = True
+        try:
+            speak("Bakubear is awake and online.")
+        except Exception as e:
+            print (f"TTS error {e}")
 
 def disconnected(client):
     print("Disconnected from Adafruit IO.")
