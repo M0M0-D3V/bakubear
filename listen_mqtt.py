@@ -28,6 +28,7 @@ FEED_TO_PERSONA = {
     "bear-messages.bisky-messages":     "bisky",
     "bear-messages.izuku-messages":     "izuku",
     "bear-messages.jinshi-messages":    "jinshi",
+    "bear-messages.senku-messages":     "senku",
 }
 LOW_BATTERY_PCT = 20
 RESET_BATTERY_PCT = 25

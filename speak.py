@@ -12,6 +12,7 @@ PERSONAS = {
     "bisky":     {"voice": "en-US-AnaNeural",               "rate": "+2%", "pitch": "-10Hz"},
     "izuku":     {"voice": "en-US-AndrewMultilingualNeural","rate": "+2%", "pitch": "+2Hz"},
     "jinshi":    {"voice": "en-US-ChristopherNeural",       "rate": "-4%", "pitch": "-2Hz"},
+    "senku":     {"voice": "en-CA-LiamNeural",               "rate": "+6%", "pitch": "+2Hz"},
 }
 
 async def generate_audio(text: str, persona: str = "bakugo") -> None:
