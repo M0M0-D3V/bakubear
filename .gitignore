@@ -5,3 +5,4 @@ bakubear_log.jsonl
 bakubear_log_old.jsonl
 .venv/
 *.mp3
+senku_seen.json
