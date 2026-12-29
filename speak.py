@@ -25,7 +25,7 @@ async def generate_audio(text: str, persona: str = "bakugo") -> None:
     )
 
     player = subprocess.Popen(
-        ["mpg123", "-q", "-"],
+        ["mpg123", "-q", "-f", "16000", "-"],
         stdin=subprocess.PIPE,
     )
 
